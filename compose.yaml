@@ -1,0 +1,17 @@
+services:
+  crawler:
+    build:
+      context: .
+    image: corp-job-crawler:local
+    command: ["python", "-m", "src.main"]
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:mode=1777
+    volumes:
+      - ./src/linkedin/linkedinconfig.yaml:/app/src/linkedin/linkedinconfig.yaml:ro
+      - ./src/jobsch/jobschconfig.yaml:/app/src/jobsch/jobschconfig.yaml:ro
+      - ./dev_output:/app/dev_output

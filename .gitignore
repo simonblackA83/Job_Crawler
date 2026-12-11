@@ -2,5 +2,6 @@
 .env
 
 # Data outputs & cache
-output/
+dev_output/*
+!dev_output/.gitkeep
 __pycache__/
